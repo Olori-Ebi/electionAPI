@@ -1,0 +1,97 @@
+POST http://localhost:3000/api/v1/auth/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "admin@test.com",
+  "fullName": "Admin User",
+  "nationalId": "NGA-ADMIN-001",
+  "password": "password123",
+  "role": "admin"
+}
+
+###
+POST http://localhost:3000/api/v1/auth/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "voter@test.com",
+  "fullName": "Amaka Osei",
+  "nationalId": "NGA-VOTER-001",
+  "password": "password123",
+  "role": "voter",
+  "constituency": "Lagos Island"
+}
+
+###
+POST http://localhost:3000/api/v1/auth/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "voter@test.com",
+  "password": "password123"
+}
+
+###
+POST http://localhost:3000/api/v1/elections HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiMzY3ODUxZi1kOGIwLTRjYjUtYTk3MS1iNDc3N2UwNjFjMjMiLCJlbWFpbCI6ImFkbWluQHRlc3QuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc2NTI4MDk4LCJleHAiOjE3NzY1NTY4OTh9.cR_hfIYKfsmpUm2jNAZRI42sg8k_U0w2977eSYpSS7I
+
+{
+  "title": "2027 Presidential Election",
+  "type": "general",
+  "startsAt": "2025-01-01T00:00:00Z",
+  "endsAt": "2027-12-31T23:59:59Z",
+  "maxVotesPerBallot": 1,
+  "requireConstituencyMatch": false,
+  "constituencies": ["Lagos Island", "Abuja Central", "Kano North"]
+}
+
+###
+POST http://localhost:3000/api/v1/elections/67118e97-20bf-4657-830d-aa065184f73d/candidates
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiMzY3ODUxZi1kOGIwLTRjYjUtYTk3MS1iNDc3N2UwNjFjMjMiLCJlbWFpbCI6ImFkbWluQHRlc3QuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc2NTI4MDk4LCJleHAiOjE3NzY1NTY4OTh9.cR_hfIYKfsmpUm2jNAZRI42sg8k_U0w2977eSYpSS7I
+Content-Type: application/json
+
+{
+  "fullName": "Ngozi Kalu",
+  "party": "PDP",
+  "constituency": "Abuja Central",
+  "manifesto": "Economic growth and security"
+}
+
+###
+PATCH http://localhost:3000/api/v1/elections/67118e97-20bf-4657-830d-aa065184f73d/candidates/85a83eef-de04-4cfd-bc82-07c27e735865
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiMzY3ODUxZi1kOGIwLTRjYjUtYTk3MS1iNDc3N2UwNjFjMjMiLCJlbWFpbCI6ImFkbWluQHRlc3QuY29tIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzc2NTI4MDk4LCJleHAiOjE3NzY1NTY4OTh9.cR_hfIYKfsmpUm2jNAZRI42sg8k_U0w2977eSYpSS7I
+Content-Type: application/json
+
+{
+  "status": "approved"
+}
+
+###
+GET http://localhost:3000/api/v1/elections/67118e97-20bf-4657-830d-aa065184f73d/candidates
+
+
+###
+POST http://localhost:3000/api/v1/elections/67118e97-20bf-4657-830d-aa065184f73d/ballots
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYzM1MTY0MC0wN2VhLTRmNTUtOTM4Mi1hYWYzN2ZlZmYzNzYiLCJlbWFpbCI6InZvdGVyQHRlc3QuY29tIiwicm9sZSI6InZvdGVyIiwiaWF0IjoxNzc2NTMwMzQzLCJleHAiOjE3NzY1NTkxNDN9.uG5BsOrVTDdK6XC9vjesRgA57_gxNG5U2tRQNKYAqhA
+Content-Type: application/json
+
+{
+  "selections": [
+    {
+      "candidateId": "52b9f026-7975-4f00-acb8-a9474515c3fb"
+    }
+  ]
+}
+
+###
+
+GET http://localhost:3000/api/v1/elections/67118e97-20bf-4657-830d-aa065184f73d/ballots/mine
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYzM1MTY0MC0wN2VhLTRmNTUtOTM4Mi1hYWYzN2ZlZmYzNzYiLCJlbWFpbCI6InZvdGVyQHRlc3QuY29tIiwicm9sZSI6InZvdGVyIiwiaWF0IjoxNzc2NTMwMzQzLCJleHAiOjE3NzY1NTkxNDN9.uG5BsOrVTDdK6XC9vjesRgA57_gxNG5U2tRQNKYAqhA
+
+
+###
+GET http://localhost:3000/api/v1/elections/67118e97-20bf-4657-830d-aa065184f73d/results/live
+
+### 
+GET http://localhost:3000/api/v1/elections/67118e97-20bf-4657-830d-aa065184f73d/results
